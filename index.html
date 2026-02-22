@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project GYm</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/data.js"></script>
+    <script type="module" src="js/chart.js"></script>
+    <script type="module" src="js/app.js"></script>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">Project<span> Gym</span></div>
+        <ul class="nav-links">
+            <li data-target="dashboard" class="active">Dashboard</li>
+            <li data-target="library">Exercise Library</li>
+        </ul>
+        <button id="theme-toggle">🌓 Toggle Dark Mode</button>
+    </nav>
+
+    <main class="content">
+        <section id="dashboard" class="view active-view">
+            <header>
+                <h1>Dashboard</h1>
+                <button id="quick-add-btn" class="btn primary-btn">+ Quick Log</button>
+            </header>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Workouts</h3>
+                    <p id="dash-total-workouts">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Most Trained</h3>
+                    <p id="dash-most-trained">-</p>
+                </div>
+            </div>
+
+            <h2>Recent Activity</h2>
+            <div id="recent-activity-list" class="activity-list">
+                </div>
+        </section>
+
+        <section id="library" class="view">
+            <header>
+                <h1>Exercise Library</h1>
+            </header>
+            <div id="exercise-grid" class="exercise-grid">
+                </div>
+        </section>
+
+        <section id="exercise-detail" class="view">
+            <header>
+                <button id="back-btn" class="btn secondary-btn">← Back</button>
+                <h1 id="detail-title">Exercise Name</h1>
+                <span id="detail-muscle" class="badge">Muscle</span>
+            </header>
+            
+            <div class="detail-layout">
+                <div class="detail-left">
+                    <img id="detail-image" src="" alt="Exercise" class="detail-img">
+                    
+                    <div class="log-form-card">
+                        <h3>Log Progress</h3>
+                        <form id="log-form">
+                            <div class="form-group">
+                                <label>Weight (kg)</label>
+                                <input type="number" id="log-weight" step="0.5" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Reps</label>
+                                <input type="number" id="log-reps" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Sets</label>
+                                <input type="number" id="log-sets" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="log-date" required>
+                            </div>
+                            <button type="submit" class="btn primary-btn w-100">Save Entry</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="detail-right">
+                    <div class="graph-card">
+                        <div class="graph-header">
+                            <h3>Progress Chart</h3>
+                            <div class="graph-filters">
+                                <button class="filter-btn active" data-days="90">3M</button>
+                                <button class="filter-btn" data-days="180">6M</button>
+                                <button class="filter-btn" data-days="365">1Y</button>
+                                <button class="filter-btn" data-days="all">All</button>
+                            </div>
+                        </div>
+                        <canvas id="progress-chart" width="600" height="300"></canvas>
+                    </div>
+
+                    <div class="stats-grid mt-2">
+                        <div class="stat-card small">
+                            <h4>Avg Weight</h4>
+                            <p id="stat-avg">0 kg</p>
+                        </div>
+                        <div class="stat-card small">
+                            <h4>PR (Max)</h4>
+                            <p id="stat-max">0 kg</p>
+                        </div>
+                        <div class="stat-card small">
+                            <h4>Total Sessions</h4>
+                            <p id="stat-sessions">0</p>
+                        </div>
+                        <div class="stat-card small">
+                            <h4>Est. 1RM</h4>
+                            <p id="stat-1rm">0 kg</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="quick-add-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Quick Log</h2>
+            <form id="quick-log-form">
+                <div class="form-group">
+                    <label>Exercise</label>
+                    <select id="quick-log-exercise" required></select>
+                </div>
+                <div class="form-group"><label>Weight (kg)</label><input type="number" id="quick-log-weight" step="0.5" required></div>
+                <div class="form-group"><label>Reps</label><input type="number" id="quick-log-reps" required></div>
+                <div class="form-group"><label>Sets</label><input type="number" id="quick-log-sets" required></div>
+                <button type="submit" class="btn primary-btn w-100">Save</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
